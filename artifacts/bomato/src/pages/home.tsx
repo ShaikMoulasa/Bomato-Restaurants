@@ -1,14 +1,14 @@
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
+import { useLocation } from "wouter";
 import { Search, Star, MapPin, ChefHat } from "lucide-react";
 import { restaurants } from "@/lib/mock-data";
-import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
-  const { toast } = useToast();
+  const [, setLocation] = useLocation();
 
   const filteredRestaurants = useMemo(() => {
     const query = searchQuery.toLowerCase().trim();
@@ -21,11 +21,8 @@ export default function Home() {
     );
   }, [searchQuery]);
 
-  const handleOrder = (name: string) => {
-    toast({
-      title: "Order Started",
-      description: `Starting your order from ${name}...`,
-    });
+  const handleOrder = (id: string) => {
+    setLocation(`/restaurants/${id}`);
   };
 
   return (
@@ -136,7 +133,7 @@ export default function Home() {
 
                   <Button 
                     className="w-full rounded-xl py-6 text-base font-semibold group/btn overflow-hidden relative"
-                    onClick={() => handleOrder(restaurant.name)}
+                    onClick={() => handleOrder(restaurant.id)}
                   >
                     <span className="relative z-10">Order Now</span>
                     <div className="absolute inset-0 bg-white/20 transform -translate-x-full group-hover/btn:translate-x-0 transition-transform duration-300 ease-in-out" />
