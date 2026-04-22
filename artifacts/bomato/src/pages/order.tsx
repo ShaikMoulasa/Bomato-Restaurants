@@ -1,8 +1,7 @@
-import { useRoute, Link } from "wouter";
+import { useRoute, Link, useLocation } from "wouter";
 import { ArrowLeft, ShoppingBag, CreditCard } from "lucide-react";
 import { getRestaurant } from "@/lib/mock-data";
 import { useOrder } from "@/lib/order-store";
-import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import NotFound from "@/pages/not-found";
 
@@ -11,7 +10,7 @@ export default function OrderPage() {
   const id = params?.id;
   const restaurant = id ? getRestaurant(id) : undefined;
   const order = useOrder();
-  const { toast } = useToast();
+  const [, setLocation] = useLocation();
 
   if (!restaurant) return <NotFound />;
 
@@ -25,10 +24,7 @@ export default function OrderPage() {
   );
 
   const handlePayment = () => {
-    toast({
-      title: "Proceeding to payment",
-      description: "Payment flow is not implemented in this demo.",
-    });
+    setLocation(`/restaurants/${restaurant.id}/payment`);
   };
 
   return (

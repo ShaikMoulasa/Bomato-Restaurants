@@ -5,6 +5,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import RestaurantPage from "@/pages/restaurant";
 import OrderPage from "@/pages/order";
+import PaymentPage from "@/pages/payment";
+import ConfirmationPage from "@/pages/confirmation";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -15,6 +17,8 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/restaurants/:id" component={RestaurantPage} />
       <Route path="/restaurants/:id/order" component={OrderPage} />
+      <Route path="/restaurants/:id/payment" component={PaymentPage} />
+      <Route path="/restaurants/:id/confirmation" component={ConfirmationPage} />
       <Route component={NotFound} />
     </Switch>
   );
