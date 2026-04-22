@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "v7Yi8tPJ2or4pOhGxm31L"
+uri = "file://artifacts/bomato/public/images/italian.png"
+type = "image"
+title = "Italian restaurant exterior"
+
+[[generated]]
+id = "8U8UOyhztju5Xpq76um7H"
+uri = "file://artifacts/bomato/public/images/japanese.png"
+type = "image"
+title = "Japanese sushi bar interior"
+
+[[generated]]
+id = "NwcNUt7N8N6p8wdMX2E41"
+uri = "file://artifacts/bomato/public/images/mexican.png"
+type = "image"
+title = "Mexican taqueria exterior"
+
+[[generated]]
+id = "jJb89Htgf9LhtmVEjznpa"
+uri = "file://artifacts/bomato/public/images/indian.png"
+type = "image"
+title = "Indian restaurant interior"
+
+[[generated]]
+id = "ShbbJkkDbOGoxr0P-PcMg"
+uri = "file://artifacts/bomato/public/images/american.png"
+type = "image"
+title = "American diner exterior"
+
+[[generated]]
+id = "nUcRd_B1I89KkzKP4urlr"
+uri = "file://artifacts/bomato/public/images/thai.png"
+type = "image"
+title = "Thai restaurant interior"
+
+[[generated]]
+id = "jvjSD7yHAeLAIj0hJUpq3"
+uri = "file://artifacts/bomato/public/images/mediterranean.png"
+type = "image"
+title = "Mediterranean cafe patio"
+
+[[generated]]
+id = "k-Bl04OAeCg-og5EiFoIc"
+uri = "file://artifacts/bomato/public/images/chinese.png"
+type = "image"
+title = "Chinese restaurant exterior"
+
+[[generated]]
+id = "F3fdUEFpQPDuWTkJcZyDX"
+uri = "file://artifacts/bomato/public/images/french.png"
+type = "image"
+title = "French bistro exterior"
+
+[[generated]]
+id = "Mm4AIF6lG3SwHhOkv1mjX"
+uri = "file://artifacts/bomato/public/images/korean.png"
+type = "image"
+title = "Korean BBQ interior"
