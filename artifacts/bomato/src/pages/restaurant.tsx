@@ -1,13 +1,20 @@
-import { useState } from "react";
-import { useRoute, Link } from "wouter";
-import { ArrowLeft, Star, MapPin, ChefHat, Plus, Minus } from "lucide-react";
-import { getRestaurant, type MenuItem } from "@/lib/mock-data";
+import { useEffect } from "react";
+import { useRoute, Link, useLocation } from "wouter";
+import { ArrowLeft, Star, MapPin, ChefHat, Plus, Minus, ShoppingBag } from "lucide-react";
+import { getRestaurant, type MenuItem, type Restaurant } from "@/lib/mock-data";
+import {
+  setRestaurant,
+  setQuantity,
+  useItemQuantity,
+  useOrder,
+  totalCount,
+} from "@/lib/order-store";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import NotFound from "@/pages/not-found";
 
 function MenuRow({ item }: { item: MenuItem }) {
-  const [count, setCount] = useState(0);
+  const count = useItemQuantity(item.id);
   const open = count > 0;
 
   return (
@@ -18,7 +25,7 @@ function MenuRow({ item }: { item: MenuItem }) {
           : "border-border bg-card hover:border-primary/30 hover:bg-primary/5 cursor-pointer"
       }`}
       onClick={() => {
-        if (count === 0) setCount(1);
+        if (count === 0) setQuantity(item.id, 1);
       }}
     >
       <div className="flex-1 min-w-0">
@@ -43,7 +50,7 @@ function MenuRow({ item }: { item: MenuItem }) {
               size="icon"
               variant="ghost"
               className="h-8 w-8 rounded-full hover:bg-primary/10 hover:text-primary"
-              onClick={() => setCount((c) => Math.max(0, c - 1))}
+              onClick={() => setQuantity(item.id, count - 1)}
               aria-label={`Decrease ${item.name}`}
             >
               <Minus className="h-4 w-4" />
@@ -55,7 +62,7 @@ function MenuRow({ item }: { item: MenuItem }) {
               type="button"
               size="icon"
               className="h-8 w-8 rounded-full"
-              onClick={() => setCount((c) => c + 1)}
+              onClick={() => setQuantity(item.id, count + 1)}
               aria-label={`Increase ${item.name}`}
             >
               <Plus className="h-4 w-4" />
@@ -69,7 +76,7 @@ function MenuRow({ item }: { item: MenuItem }) {
             className="h-10 w-10 rounded-full border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground"
             onClick={(e) => {
               e.stopPropagation();
-              setCount(1);
+              setQuantity(item.id, 1);
             }}
             aria-label={`Add ${item.name}`}
           >
@@ -81,15 +88,52 @@ function MenuRow({ item }: { item: MenuItem }) {
   );
 }
 
+function ViewOrderBar({ restaurant }: { restaurant: Restaurant }) {
+  const order = useOrder();
+  const [, setLocation] = useLocation();
+  const count = totalCount(order.quantities);
+
+  if (count === 0) return null;
+
+  const subtotal = restaurant.menu.reduce((sum, item) => {
+    const qty = order.quantities[item.id] ?? 0;
+    return sum + qty * item.price;
+  }, 0);
+
+  return (
+    <div className="fixed bottom-0 inset-x-0 z-30 px-4 pb-5 pt-3 pointer-events-none">
+      <div className="max-w-2xl mx-auto pointer-events-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <Button
+          className="w-full h-14 rounded-2xl shadow-2xl text-base font-semibold gap-3 px-5"
+          onClick={() => setLocation(`/restaurants/${restaurant.id}/order`)}
+        >
+          <span className="flex items-center justify-center min-w-7 h-7 rounded-full bg-white/25 text-sm tabular-nums px-2">
+            {count}
+          </span>
+          <span className="flex-1 flex items-center gap-2 justify-center">
+            <ShoppingBag className="h-5 w-5" />
+            View Order
+          </span>
+          <span className="tabular-nums">${subtotal.toFixed(2)}</span>
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export default function RestaurantPage() {
   const [, params] = useRoute("/restaurants/:id");
   const id = params?.id;
   const restaurant = id ? getRestaurant(id) : undefined;
 
+  useEffect(() => {
+    if (id) setRestaurant(id);
+  }, [id]);
+
   if (!restaurant) return <NotFound />;
 
   return (
-    <div className="min-h-[100dvh] bg-background">
+    <div className="min-h-[100dvh] bg-background pb-32">
       {/* Banner */}
       <div className="relative h-[42vh] min-h-[320px] w-full overflow-hidden bg-muted">
         <img
@@ -154,7 +198,7 @@ export default function RestaurantPage() {
       </div>
 
       {/* Menu */}
-      <main className="max-w-4xl mx-auto px-6 md:px-12 mt-12 pb-24">
+      <main className="max-w-4xl mx-auto px-6 md:px-12 mt-12">
         <div className="flex items-baseline justify-between mb-6">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
             Menu
@@ -170,6 +214,8 @@ export default function RestaurantPage() {
           ))}
         </div>
       </main>
+
+      <ViewOrderBar restaurant={restaurant} />
     </div>
   );
 }
